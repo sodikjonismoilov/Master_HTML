@@ -1,0 +1,389 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <!--- HTML Meta Tags --->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- responsive -->
+
+  <title>LearnHub • HTML Essentials Project</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="LearnHub: courses, tutorials, and resources for HTML and CSS.">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#fafafa">
+
+</head>
+
+<body>
+
+<!--- Skip link for keyboard users --->
+<a href="#main" class="sr-only">Skip the main content</a>
+
+<header>
+  <!-- Landmark + nav with common link attributes --->
+  <nav aria-label="Primary">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#signup" rel="noopener">Sign Up</a> <!--rel Security example -->
+    <!-- download attribute example -->
+    <a href="brochure.pdf" download>Download Brochure (PDF)</a>
+  </nav>
+
+  <section id="home" class="hero card" role="region" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">LearnHub: Master Web in 30 Days</h1>
+      <p class="muted">
+        Semantic HTML, accessible forms, media, tables, lists, and more — all in one solid example.
+      </p>
+      <div class="stack-badges">
+        <span data-level="beginner">Beginner</span>
+        <span data-level="intermediate">Intermediate</span>
+        <span data-level="advanced">Advanced</span>
+      </div>
+      <p><a href="#signup">Jump to the Sign-Up form</a></p>
+
+      <div class="stack">
+        <label for="progress">Course Progress</label>
+        <progress id="progress" value="40" max="100" aria-label="40 percent complete"></progress>
+        <meter min="0" max="100" low="40" high="80" optimum="70" value="65" aria-label="Skill meter"></meter>
+      </div>
+    </div>
+
+
+    <picture>
+      <!-- Smaller image for narrow screens -->
+      <source srcset="hero-small.webp" media="(max-width: 700px)" type="image/webp">
+      <!-- Default -->
+      <img src="hero.webp" alt="Students collaborating on code at LearnHub"
+           width="600" height="400" loading="lazy">
+      <!-- alt is critical for accessibility -->
+    </picture>
+  </section>
+</header>
+<main id="main" tabindex="-1"><!-- tabindex allows focusing after skip link -->
+  <!-- Courses grid using semantic section/article -->
+  <section id="courses" class="grid cols-3" aria-labelledby="courses-title">
+    <h2 id="courses-title" class="sr-only">Courses</h2>
+
+    <article class="card" id="html" aria-labelledby="html-title">
+      <h3 id="html-title">HTML Foundations</h3>
+      <p>Tags, attributes, semantics, accessibility.</p>
+      <ul>
+        <!-- Ordered/Unordered lists are common -->
+        <li>Headings & landmarks</li>
+        <li>Links & images</li>
+        <li>Tables & forms</li>
+      </ul>
+    </article>
+
+    <article class="card" id="css" aria-labelledby="css-title">
+      <h3 id="css-title">CSS Layout</h3>
+      <p>Box model, Flexbox, Grid, media queries.</p>
+      <ol>
+        <li>Box Model</li>
+        <li>Flexbox</li>
+        <li>Grid</li>
+      </ol>
+    </article>
+
+    <article class="card" id="js" aria-labelledby="js-title" draggable="true">
+      <!-- draggable shows a global attribute -->
+      <h3 id="js-title">JavaScript Basics</h3>
+      <p>DOM, events, fetch, modules.</p>
+      <dl>
+        <!-- Description list -->
+        <dt>DOM</dt><dd>Document Object Model</dd>
+        <dt>Event</dt><dd>Interaction like click/input</dd>
+      </dl>
+    </article>
+  </section>
+
+  <!-- Media examples -->
+  <section class="grid" aria-labelledby="media-title">
+    <h2 id="media-title">Media</h2>
+
+    <div class="card">
+      <h3>Intro Video</h3>
+      <!-- controls + poster + track for captions -->
+      <video controls width="100%" poster="poster.jpg">
+        <source src="intro.webm" type="video/webm">
+        <source src="intro.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" src="intro.en.vtt" label="English">
+        <!-- Text fallback -->
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="card">
+      <h3>Theme Music</h3>
+      <audio controls>
+        <source src="theme.ogg" type="audio/ogg">
+        <source src="theme.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <div class="card">
+      <h3>Inline SVG (icon)</h3>
+      <!-- SVG is great for crisp icons -->
+      <svg width="64" height="64" viewBox="0 0 24 24" role="img" aria-label="Sparkle icon">
+        <path fill="currentColor"
+              d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Table with proper semantics -->
+  <section id="pricing" class="card" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Pricing</h2>
+    <table>
+      <caption class="sr-only">Plans and features</caption>
+      <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th scope="col">Price</th>
+        <th scope="col">Projects</th>
+        <th scope="col">Support</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <th scope="row">Starter</th>
+        <td>$0</td>
+        <td>3</td>
+        <td>Email</td>
+      </tr>
+      <tr>
+        <th scope="row">Pro</th>
+        <td>$19</td>
+        <td>Unlimited</td>
+        <td>Email + Chat</td>
+      </tr>
+      <tr>
+        <th scope="row">Team</th>
+        <td>$49</td>
+        <td colspan="2">All features for up to 5 users</td><!-- colspan demo -->
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Details/summary for FAQs -->
+  <section class="grid" aria-labelledby="faq-title">
+    <h2 id="faq-title">FAQs</h2>
+    <details>
+      <summary>Do I need prior experience?</summary>
+      <p>Not at all. We start from zero and build up.</p>
+    </details>
+    <details>
+      <summary>Can I cancel anytime?</summary>
+      <p>Yes, there’s no lock‑in period.</p>
+    </details>
+  </section>
+
+  <!-- Accessible, feature-rich form -->
+  <section id="signup" class="card" aria-labelledby="signup-title">
+    <h2 id="signup-title">Sign up for a course</h2>
+    <!-- action is a placeholder; method often POST for real backends -->
+    <form action="/signup" method="post" enctype="multipart/form-data" autocomplete="on" novalidate>
+      <!-- novalidate disables browser UI (useful during demos); remove to see native validation -->
+      <fieldset>
+        <legend>Account</legend>
+        <div class="row">
+          <div>
+            <label for="name">Full name</label>
+            <!-- required, minlength, maxlength, placeholder are common -->
+            <input id="name" name="name" type="text" placeholder="Jane Doe"
+                   required minlength="2" maxlength="80" spellcheck="false">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <!-- type=email gives native validation and mobile keyboard -->
+            <input id="email" name="email" type="email" placeholder="jane@example.com" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="password">Password</label>
+            <!-- pattern with title to explain the rule -->
+            <input id="password" name="password" type="password"
+                   pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                   title="8+ chars, with upper, lower, and a number" required>
+          </div>
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <!-- inputmode & pattern for custom formats -->
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+1 555 123 4567"
+                   pattern="^[\d+\-\s()]{7,}$">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferences</legend>
+        <div class="row">
+          <div>
+            <label for="track">Learning track</label>
+            <!-- select with option grouping -->
+            <select id="track" name="track" required>
+              <option value="" disabled selected>Select a track…</option>
+              <optgroup label="Frontend">
+                <option>HTML & CSS</option>
+                <option>React</option>
+              </optgroup>
+              <optgroup label="Backend">
+                <option>Node.js</option>
+                <option>Python</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="country">Country (with datalist)</label>
+            <!-- datalist provides suggestions while staying a text input -->
+            <input id="country" name="country" list="countries" placeholder="Start typing…">
+            <datalist id="countries">
+              <option value="United States">
+              <option value="Uzbekistan">
+              <option value="United Kingdom">
+              <option value="Canada">
+            </datalist>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label class="muted">Mode</label>
+            <!-- Radio buttons share the same name -->
+            <div class="stack">
+              <label><input type="radio" name="mode" value="online" checked> Online</label>
+              <label><input type="radio" name="mode" value="onsite"> On‑site</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="muted">Extras</label>
+            <!-- Checkboxes are independent -->
+            <div class="stack">
+              <label><input type="checkbox" name="extras" value="mentor" checked> Mentor support</label>
+              <label><input type="checkbox" name="extras" value="cert"> Certificate</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="avatar">Profile photo (accept limits file types)</label>
+            <!-- multiple + accept demo -->
+            <input id="avatar" name="avatar" type="file" accept="image/*">
+          </div>
+          <div>
+            <label for="start">Start date</label>
+            <!-- date input; min/max restricts range -->
+            <input id="start" name="start" type="date" min="2025-01-01" max="2026-12-31" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="hours">Study hours / week</label>
+            <!-- number with min/max/step -->
+            <input id="hours" name="hours" type="number" min="1" max="60" step="1" value="10" required>
+          </div>
+          <div>
+            <label for="coupon">Coupon</label>
+            <!-- readonly vs disabled -->
+            <input id="coupon" name="coupon" type="text" value="WELCOME10" readonly
+                   aria-describedby="coupon-help">
+            <div id="coupon-help" class="notice muted">This example is <em>readonly</em> (can be copied, not edited).</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="bio">Your goals (textarea)</label>
+          <textarea id="bio" name="bio" rows="4" placeholder="Tell us what you want to achieve…" maxlength="300"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Live output calculation using oninput (pure HTML attribute) -->
+      <fieldset>
+        <legend>Quick Estimate</legend>
+        <div class="row">
+          <div>
+            <label for="weeks">Weeks</label>
+            <input id="weeks" name="weeks" type="range" min="1" max="30" value="8"
+                   oninput="weeksOut.value = weeks.value">
+            <output id="weeksOut">8</output><!-- output shows live value -->
+          </div>
+          <div>
+            <label for="rate">Rate ($/week)</label>
+            <input id="rate" name="rate" type="number" min="0" step="1" value="19"
+                   oninput="totalOut.value = (weeks.value * rate.value).toFixed(2)">
+            <div class="stack">
+              <span>Total: $</span>
+              <output id="totalOut">152.00</output>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="stack">
+        <!-- type=submit/reset + formnovalidate -->
+        <button type="submit">Create account</button>
+        <button type="reset" class="muted">Reset</button>
+        <button type="submit" formnovalidate class="muted">Submit without validation</button>
+        <!-- formnovalidate overrides page-level validation -->
+      </div>
+
+      <p class="notice muted">
+        By signing up you agree to our <a href="#terms">Terms</a>.
+        Target demo: <a href="https://example.com" target="_blank" rel="noopener">opens in new tab</a>.
+      </p>
+    </form>
+  </section>
+
+  <!-- contenteditable + mark -->
+  <section class="card">
+    <h2 id="terms">Terms (editable sample)</h2>
+    <p contenteditable="true" spellcheck="true" title="You can edit this text">
+      You can <mark>click and edit</mark> this paragraph to test <code>contenteditable</code>.
+    </p>
+  </section>
+</main>
+
+<footer class="card">
+  <small>© <time datetime="2025">2025</time> LearnHub. All rights reserved.</small>
+  <div class="footer-links">
+    <a href="#privacy">Privacy</a> • <a href="#contact">Contact</a>
+  </div>
+  <!-- address is semantic for contact info -->
+  <address class="muted">123 Web Street, Internet City • <a href="mailto:support@learnhub.dev">support@learnhub.dev</a></address>
+</footer>
+
+<!-- Minimal inline script just to update the total on first load -->
+<script>
+  // Keep JS tiny; HTML attributes already handle most behavior above
+  const weeks = document.getElementById('weeks');
+  const rate = document.getElementById('rate');
+  const totalOut = document.getElementById('totalOut');
+  totalOut.value = (weeks.value * rate.value).toFixed(2);
+</script>
+</body>
+</html>
+
+</body>
+
+</html>
